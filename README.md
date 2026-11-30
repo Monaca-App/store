@@ -17,7 +17,7 @@
 
 **Monacaアプリ工房** は、工場の自動検査、実験室での特性評価、研究開発におけるデータ収集を「誰もが簡単に・素早く」自動化できるように設計された計測制御ソリューションです。なお、工房名およびブランド名である「 **Monaca** 」は、当工房のマスコットキャラクター（チワワ）に由来します。
 
-VBA マクロのプログラミングや専用ツールの複雑な学習は一切不要です。最大の特徴は、 **マクロ有効ブック（`.xlsm`）ではなく、安全な標準ファイル形式（`.xlsx`）のままでシーケンス実行ボタンを配置・保存・動作できる** こと。企業の厳しいマクロセキュリティ警告や実行ブロックを完全に回避しながら、 **Excel シートのセルにコマンドやパラメータを書き込み、ボタンを押すだけ** で、各種ハードウェアとの通信から測定値のリアルタイム自動集計までをセキュアに実行できます。
+VBA マクロのプログラミングや専用ツールの複雑な学習は一切不要です。最大の特徴は、 **マクロ有効ブック（`.xlsm`）ではなく、安全な標準ファイル形式（`.xlsx`）のままでシーケンス実行ボタンを配置・保存・動作できる** こと。企業の厳しいマクロセキュリティ警告や実行ブロックを完全に回避しながら、 **Excel シートのセルにコマンドやパラメータを書き込み、ボタンを押すだけ** で、各種ハードウェアとの通信から測定値のリアルタイム自動集計までをセキュアに実行できます。また、ネットワーク系通信製品（`TermAddIn` 各 TCP/UDP 拡張・`TermEmulator`・`c2c`）は **IPv4 / IPv6 デュアルスタック（`::1` / `[::1]:port` / `DualMode` 待受）に標準対応** しています。
 
 ```mermaid
 flowchart TD
@@ -35,12 +35,12 @@ flowchart TD
     subgraph TermArchitecture ["Term プラグイン・エクステンション体系（ExtAnalysis）"]
         Term --> TermCore["共通通信基盤・コアエンジン (Core / Transport)"]
         C2C["【 c2c 】 ドライバ不要 仮想ヌルモデム＆通信モニター ／ 仮想 COM ペア / TCP ブリッジ / リアルタイム電文監視"] -. 仮想COM折り返し・電文監視 .-> TermCore
-        TermEmu["【 TermEmulator 】 汎用仮想デバイス＆PLCスレーブ・エミュレータ ／ 全10通信・プロキシ / 異常系注入 / 自動モック / 6種PLC仮想スレーブ"] -. 仮想機器・PLCスレーブ模擬 .-> TermCore
+        TermEmu["【 TermEmulator 】 汎用仮想デバイス＆PLCスレーブ・エミュレータ ／ 全10通信・プロキシ / 異常系注入 / 自動モック / 12種プロトコル仮想スレーブ"] -. 仮想機器・PLCスレーブ模擬 .-> TermCore
 
-        TermCore --> ExtStandard
-        ExtStandard -. 順次拡張 .-> ExtFuture
+        TermCore --> ExtPublished
+        ExtPublished -. 順次拡張 .-> ExtFuture
 
-        subgraph ExtStandard ["【 標準搭載エクステンション群 】"]
+        subgraph ExtPublished ["【 公開中エクステンション群 】"]
             direction LR
             Modbus["産業用オープンプロトコル ／ Modbus (RTU / ASCII / TCP)"]
             Melco["PLC・FA 通信 ／ Melco (MELSEC 計算機リンク 形式1〜5)"]
@@ -49,16 +49,16 @@ flowchart TD
             KEYENCE["PLC・FA 通信 ／ Keyence (KV 上位リンク)"]
             Comm["汎用シリアル通信 ／ Comm (RS-232C / UART / 仮想COM)"]
             Telnet["ネットワーク対話通信 ／ Telnet (Telnet / TCPソケット)"]
-        end
-
-        subgraph ExtFuture ["【 将来拡張エクステンション群（順次追加予定） 】"]
-            direction LR
             LxiRaw["LAN 計測器・基本 ／ LxiRaw (SCPI Raw Socket 5025)"]
             LxiVxi11["LAN 計測器・基本 ／ LxiVxi11 (VXI-11 ONC RPC 111)"]
             LxiHiSlip["LAN 計測器・基本 ／ LxiHiSlip (HiSLIP 4880 ＆ TLS 2.0)"]
             LxiEvent["LAN 計測器・LXI拡張 ／ LxiEvent (LAN Event ＆ Event Logs)"]
             LxiSync["LAN 計測器・LXI拡張 ／ LxiSync (IEEE 1588 PTPv2 ＆ WTB)"]
             LxiMulti["LAN 計測器・運用拡張 ／ LxiMulti (マルチ機器同時並列制御)"]
+        end
+
+        subgraph ExtFuture ["【 将来拡張エクステンション群（順次追加予定） 】"]
+            direction LR
             IoT["無線・IoT 計測 ／ BLE / IoT センサ"]
         end
     end
@@ -107,23 +107,23 @@ flowchart TD
 
 ### 2. Term 通信エクステンション・ラインナップ（Term Extensions）
 
-TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチャを採用しており、通信規格や制御機器ごとのエクステンションを追加・切り替えて柔軟に機能を拡張できます。現在標準搭載されている 7 大エクステンションに加え、今後も各種無線通信など多彩なエクステンションを順次拡張・提供予定です。
+TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチャを採用しており、通信規格や制御機器ごとのエクステンションを追加・切り替えて柔軟に機能を拡張できます。現在公開中の 13 種エクステンション（汎用通信・PLC 7 種 ＋ LAN（LXI 規格）計測器制御 6 種）に加え、今後も各種無線通信など多彩なエクステンションを順次拡張・提供予定です。
 
 | 分類（カテゴリ） | エクステンション名 | 対象プロトコル / 仕様 | 提供状況 | 主な対象機器・用途 | リンク |
 | :--- | :--- | :--- | :---: | :--- | :---: |
-| **産業用オープンプロトコル** | **Modbus エクステンション**<br>(`TermAnalysis.Modbus`) | Modbus RTU / Modbus ASCII / Modbus TCP | **標準搭載（公開中）** | 各種 PLC、温調器、インバータ、電力計、各種産業用センサの保持/入力レジスタ読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Modbus) |
-| **PLC・FA 通信** | **MELSEC 計算機リンク エクステンション**<br>(`TermAnalysis.Melco`) | 三菱電機 MELSEC 計算機リンク<br>(形式 1 〜 形式 5、高水準コマンド対応) | **標準搭載（公開中）** | MELSEC-Q / L / iQ-R / A / FX シリーズとのビット・ワードデバイス一括読出・書込・サムチェック自動検証 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Melco) |
-| **PLC・FA 通信** | **MELSEC MCプロトコル エクステンション**<br>(`TermAnalysis.MelcoMC`) | 三菱電機 MELSEC MCプロトコル<br>(QnA互換 3Eフレーム・TCP/IP バイナリ交信) | **標準搭載（公開中）** | MELSEC-Q / L / iQ-R シリーズ CPU・Ethernet 直結での高速ワード・ビット一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_MelcoMC) |
-| **PLC・FA 通信** | **FINS / Sysmac エクステンション**<br>(`TermAnalysis.Omron`) | オムロン FINS プロトコル (UDP / TCP)<br>& シリアル HostLink 上位リンク | **標準搭載（公開中）** | オムロン SYSMAC CS / CJ / CP / NJ / NX シリーズの DM / CIO / WR / HR / EM 一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Omron) |
-| **PLC・FA 通信** | **KV 上位リンク エクステンション**<br>(`TermAnalysis.Keyence`) | キーエンス KV 上位リンク通信<br>(Ethernet TCP/UDP 8501・RS-232C シリアル) | **標準搭載（公開中）** | キーエンス KV-8000 / 7500 / 5500 / 5000 / 3000 / Nano シリーズの DM / EM / MR / R 一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Keyence) |
-| **汎用シリアル通信** | **Comm エクステンション**<br>(`TermAnalysis.Comm`) | RS-232C, RS-422, RS-485, UART<br>(USB 仮想 COM ポート対応) | **標準搭載（公開中）** | シリアル通信計測器、電子天秤、バーコードリーダー、組込みマイコン評価基板、検査治具コントローラ | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Comm) |
-| **ネットワーク・端末対話** | **Telnet エクステンション**<br>(`TermAnalysis.Telnet`) | Telnet (RFC 854 準拠), TCP 生ソケット | **標準搭載（公開中）** | ネットワークスイッチ、ルーター、組込み Linux 機器、Ethernet コントローラへのコマンド対話・ログ収集 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Telnet) |
-| *LAN 計測器・基本通信 (企画中)* | **LxiRaw エクステンション**<br>(`TermAnalysis.LxiRaw`) | SCPI Raw Socket (TCP 5025 等), IEEE 488.2 バイナリブロック<br>*(VISA 不要・mDNS/XML 識別同梱)* | 企画中 | LAN 対応 DMM・電源・オシロスコープの最も手軽な VISA レス自動計測・波形取得 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
-| *LAN 計測器・基本通信 (企画中)* | **LxiVxi11 エクステンション**<br>(`TermAnalysis.LxiVxi11`) | VXI-11 (ONC RPC / Portmapper 111 / XDR), 帯域外 STB・Clear・Trigger・Lock<br>*(VISA 不要・mDNS/XML 識別同梱)* | 企画中 | LXI Core 必須計測器、GPIB-LAN ゲートウェイ、帯域外ステータス監視・排他ロック制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
-| *LAN 計測器・基本通信 (企画中)* | **LxiHiSlip エクステンション**<br>(`TermAnalysis.LxiHiSlip`) | HiSLIP (TCP 4880 / 同期・非同期 2ch), LXI 1.6 TLS 2.0 暗号化<br>*(VISA 不要・mDNS/XML 識別同梱)* | 企画中 | 最新世代の高速計測器による大容量波形転送、非同期 SRQ・厳格ロック制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
-| *LAN 計測器・LXI 拡張 (企画中)* | **LxiEvent エクステンション**<br>(`TermAnalysis.LxiEvent`) | LXI Event Messaging (UDP 224.0.23.159:5044 / TCP), LXI Event Logs | 企画中 | ハードウェア配線なしでの複数機器 LAN イベント同期トリガ・イベントログ時系列収集 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
-| *LAN 計測器・LXI 拡張 (企画中)* | **LxiSync エクステンション**<br>(`TermAnalysis.LxiSync`) | IEEE 1588 PTPv2 時刻同期監視, Timestamped Data 整列, Wired Trigger Bus (WTB) | 企画中 | 複数計測器の PTP 同期確認、未来時刻指定の一斉トリガ、WTB (`LXI0`〜`LXI7`) 制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiSync) |
-| *LAN 計測器・運用拡張 (企画中)* | **LxiMulti エクステンション**<br>(`TermAnalysis.LxiMulti`) | マルチ LXI 計測器 同時セッション・エイリアス管理・並列クエリ | 企画中 | 電源＋DMM＋オシロ等の複数 LAN 計測器の一括接続・一斉トリガ・並列自動測定 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
+| **産業用オープンプロトコル** | **Modbus エクステンション**<br>(`TermAnalysis.Modbus`) | Modbus RTU / Modbus ASCII / Modbus TCP | **公開中** | 各種 PLC、温調器、インバータ、電力計、各種産業用センサの保持/入力レジスタ読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Modbus) |
+| **PLC・FA 通信** | **MELSEC 計算機リンク エクステンション**<br>(`TermAnalysis.Melco`) | 三菱電機 MELSEC 計算機リンク<br>(形式 1 〜 形式 5、高水準コマンド対応) | **公開中** | MELSEC-Q / L / iQ-R / A / FX シリーズとのビット・ワードデバイス一括読出・書込・サムチェック自動検証 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Melco) |
+| **PLC・FA 通信** | **MELSEC MCプロトコル エクステンション**<br>(`TermAnalysis.MelcoMC`) | 三菱電機 MELSEC MCプロトコル<br>(QnA互換 3Eフレーム・TCP/IP バイナリ交信) | **公開中** | MELSEC-Q / L / iQ-R シリーズ CPU・Ethernet 直結での高速ワード・ビット一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_MelcoMC) |
+| **PLC・FA 通信** | **FINS / Sysmac エクステンション**<br>(`TermAnalysis.Omron`) | オムロン FINS プロトコル (UDP / TCP)<br>& シリアル HostLink 上位リンク | **公開中** | オムロン SYSMAC CS / CJ / CP / NJ / NX シリーズの DM / CIO / WR / HR / EM 一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Omron) |
+| **PLC・FA 通信** | **KV 上位リンク エクステンション**<br>(`TermAnalysis.Keyence`) | キーエンス KV 上位リンク通信<br>(Ethernet TCP/UDP 8501・RS-232C シリアル) | **公開中** | キーエンス KV-8000 / 7500 / 5500 / 5000 / 3000 / Nano シリーズの DM / EM / MR / R 一括読出・書込 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Keyence) |
+| **汎用シリアル通信** | **Comm エクステンション**<br>(`TermAnalysis.Comm`) | RS-232C, RS-422, RS-485, UART<br>(USB 仮想 COM ポート対応) | **公開中** | シリアル通信計測器、電子天秤、バーコードリーダー、組込みマイコン評価基板、検査治具コントローラ | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Comm) |
+| **ネットワーク・端末対話** | **Telnet エクステンション**<br>(`TermAnalysis.Telnet`) | Telnet (RFC 854 準拠), TCP 生ソケット | **公開中** | ネットワークスイッチ、ルーター、組込み Linux 機器、Ethernet コントローラへのコマンド対話・ログ収集 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_Telnet) |
+| **LAN 計測器・基本通信** | **LxiRaw エクステンション**<br>(`TermAnalysis.LxiRaw`) | SCPI Raw Socket (TCP 5025 等), IEEE 488.2 バイナリブロック<br>*(VISA 不要・mDNS/XML 識別同梱)* | **公開中** | LAN 対応 DMM・電源・オシロスコープの最も手軽な VISA レス自動計測・波形取得 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
+| **LAN 計測器・基本通信** | **LxiVxi11 エクステンション**<br>(`TermAnalysis.LxiVxi11`) | VXI-11 (ONC RPC / Portmapper 111 / XDR), 帯域外 STB・Clear・Trigger・Lock<br>*(VISA 不要・mDNS/XML 識別同梱)* | **公開中** | LXI Core 必須計測器、GPIB-LAN ゲートウェイ、帯域外ステータス監視・排他ロック制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
+| **LAN 計測器・基本通信** | **LxiHiSlip エクステンション**<br>(`TermAnalysis.LxiHiSlip`) | HiSLIP (TCP 4880 / 同期・非同期 2ch), LXI 1.6 TLS 2.0 暗号化<br>*(VISA 不要・mDNS/XML 識別同梱)* | **公開中** | 最新世代の高速計測器による大容量波形転送、非同期 SRQ・厳格ロック制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
+| **LAN 計測器・LXI 拡張** | **LxiEvent エクステンション**<br>(`TermAnalysis.LxiEvent`) | LXI Event Messaging (UDP 224.0.23.159:5044 / TCP), LXI Event Logs | **公開中** | ハードウェア配線なしでの複数機器 LAN イベント同期トリガ・イベントログ時系列収集 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
+| **LAN 計測器・LXI 拡張** | **LxiSync エクステンション**<br>(`TermAnalysis.LxiSync`) | IEEE 1588 PTPv2 時刻同期監視, Timestamped Data 整列, Wired Trigger Bus (WTB) | **公開中** | 複数計測器の PTP 同期確認、未来時刻指定の一斉トリガ、WTB (`LXI0`〜`LXI7`) 制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiSync) |
+| **LAN 計測器・運用拡張** | **LxiMulti エクステンション**<br>(`TermAnalysis.LxiMulti`) | マルチ LXI 計測器 同時セッション・エイリアス管理・並列クエリ | **公開中** | 電源＋DMM＋オシロ等の複数 LAN 計測器の一括接続・一斉トリガ・並列自動測定 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
 | *無線・IoT 拡張 (企画中)* | **BLE / IoT エクステンション** | Bluetooth Low Energy, Bluetooth SPP | 企画中 | 無線環境センサ、スマート測定機器、IoT 治具からのリアルタイムロギング | 準備中 |
 
 ### 3. 開発支援・通信テスト・仮想エミュレーションツール（Companion & Simulation Tools）
@@ -133,7 +133,7 @@ TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチ�
 | 分類 | ツール名 | 対応モード / 機能 | 提供状況 | 主な用途・特徴 | リンク |
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **シリアル・LAN 中継** | **c2c** | **ドライバ不要 仮想ヌルモデム・Ethernet中継＆通信モニター**<br>仮想 COM ペア / 8ピン結線 / TCP・UDP 中継 | **無償提供** | カーネルドライバ・管理者権限・OS 再起動一切不要。TermAddIn（`Comm` / `Modbus` RTU・ASCII / `Melco` / `Omron` HostLink / `Keyence` KV シリアル）のポート選択に自動連携し、HEX / ASCII 電文をリアルタイム監視・CSV 保存 | [詳細を見る](https://github.com/Monaca-App/c2c) |
-| **仮想機器・PLC 模擬** | **TermEmulator** | **汎用仮想デバイス＆マルチベンダ PLC スレーブ・エミュレータ**<br>全10通信・プロキシモード / 6種 PLC 仮想スレーブ / 異常注入 / 自動モック | **公開中**<br>*(10分間試用可)* | SCPI 等の標準 5 プリセット、汎用ルール＆7種チェックサム自動応答、遅延・無応答・破損等の異常系テスト、通信ログからの 1 クリック自動モック生成、および既存 `TermAddIn_*.License` 共用対応の 6 種 PLC 仮想スレーブ＆共有メモリ監視を提供 | [詳細を見る](https://github.com/Monaca-App/TermEmulator) |
+| **仮想機器・PLC 模擬** | **TermEmulator** | **汎用仮想デバイス＆マルチベンダ PLC スレーブ・エミュレータ**<br>全10通信・プロキシモード / 12種プロトコル仮想スレーブ / 異常注入 / 自動モック | **公開中**<br>*(10分間試用可)* | SCPI 等の標準 5 プリセット、汎用ルール＆7種チェックサム自動応答、遅延・無応答・破損等の異常系テスト、通信ログからの 1 クリック自動モック生成、および既存 `TermAddIn_*.License` 共用対応の 12 種プロトコル仮想スレーブ＆共有メモリ監視を提供 | [詳細を見る](https://github.com/Monaca-App/TermEmulator) |
 
 ※各個別製品・ツールの詳細な取扱説明や最新リリースのダウンロードについては、上記リンクより各公開リポジトリをご確認ください。
 
@@ -162,9 +162,9 @@ TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチ�
 ### 🥈 TermAddIn (シリアル・ネットワーク・PLC 通信制御) — 公開中
 
 TermAddIn は、Excel ワークシート上からプログラミング（VBA）不要で、シリアル通信、ネットワーク対話、産業用オープンプロトコル、および PLC（シーケンサ）通信を包括的に自動化・シーケンス制御できる総合通信アドインです（現在 **公開中** ）。
-内部アーキテクチャとして、.NET マネージド通信基盤に基づく **「7大通信機能ドメイン（分類租）」** と **「共通基盤機能（Core）」** を備え、高い信頼性と Excel 32bit / 64bit 環境における完全動作を実現しています。
+内部アーキテクチャとして、.NET マネージド通信基盤に基づく **「13大通信機能ドメイン」** （汎用・PLC 7 ドメイン ＋ LAN［LXI 規格］計測器 6 ドメイン）と **「共通基盤機能（Core）」** を備え、高い信頼性と Excel 32bit / 64bit 環境における完全動作を実現しています。
 
-#### 🔌 Term 7大機能分類体系（ドメイン租）
+#### 🔌 Term 13大機能分類体系（通信ドメイン：汎用・PLC 7 種 ＋ LXI 計測器 6 種）
 
 1. **Modbus 通信機能群（`Modbus`）**:
    * **概要**: 工場設備や産業機器の標準オープンプロトコルである Modbus 通信を Excel セルからダイレクト制御。
@@ -234,19 +234,20 @@ TermAddIn は、Excel ワークシート上からプログラミング（VBA）�
 #### 🔄 実機なし開発・仮想デバイス模擬・通信モニター連携（`c2c` / `TermEmulator`）
 * **ドライバ不要の仮想 COM 折り返しテスト（無償ツール `c2c`）**: 公式コンパニオンツール **[c2c](https://github.com/Monaca-App/c2c)** を起動するだけで、カーネルモードドライバの導入や管理者権限なしに仮想 COM ポートペア（例: `COM10` ⇔ `COM11`、8ピン仮想結線対応）や TCP / UDP 中継を利用できます。
 * **シリアル 5 ドメインへの自動ポート連携**: 稼働中の仮想ポートは `Comm`・`Modbus`（RTU / ASCII）・`Melco`（計算機リンク）・`Omron`（HostLink）・`Keyence`（KV シリアル）のポート選択ドロップダウンへ自動表示され、実機がない環境でも本番同一の Excel シーケンスを検証できます。
-* **仮想計測器・6 種 PLC 仮想スレーブ＆異常系テスト（`TermEmulator`）**: 総合エミュレータ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** を組み合わせることで、SCPI 計測器や 6 種産業用プロトコル（Modbus / MELSEC 計算機リンク / MELSEC MC 3E / Telnet / OMRON FINS・HostLink / KEYENCE KV）の自動応答、共有デバイスメモリ監視、通信ログからの自動モック再現、および無応答・遅延・破損などの異常系テストまで PC 1 台で完結できます（既存の `TermAddIn_*.License` をそのまま相互共用可能）。
+* **仮想計測器・12 種プロトコル仮想スレーブ＆異常系テスト（`TermEmulator`）**: 総合エミュレータ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** を組み合わせることで、SCPI 計測器や 12 種プロトコル（産業用・PLC 6 種：Modbus / MELSEC 計算機リンク / MELSEC MC 3E / Telnet / OMRON FINS・HostLink / KEYENCE KV、および LXI 計測器 6 種：LxiRaw / LxiVxi11 / LxiHiSlip / LxiEvent / LxiSync / LxiMulti）の自動応答、共有デバイスメモリ監視、通信ログからの自動モック再現、および無応答・遅延・破損などの異常系テストまで PC 1 台で完結できます（既存の `TermAddIn_*.License` をそのまま相互共用可能）。
 * **リアルタイム HEX / ASCII 電文モニター**: 通過する全送受信フレームをミリ秒タイムスタンプ付きで可視化・CSV エクスポートでき、通信デバッグや検査エビデンス取得を強力に支援します。
 
-#### 🚀 Term エクステンション拡張ロードマップ（今後の機能拡張予定）
-TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）による高い拡張性を備えており、製造現場や開発環境からのニーズに応じて、以下の LAN（LXI 規格）計測器制御および無線・IoT 機器制御エクステンションを順次開発・拡張していく予定です。
+#### 🌐 LAN（LXI 規格）計測器制御エクステンション群（公開中・VISA レス・選択購入型独立拡張）
+* **概要**: 外部 VISA ドライバ（NI-VISA / Keysight IO Libraries 等）や Bonjour を一切使わず、OS・.NET 標準機能のみで LXI 規格対応の LAN 計測器を制御できる独立エクステンション群を **公開中** です。一括パッケージではなく、現場で必要な機能のみを選択購入できる構成を採用しています。
+* **独立ラインナップ（公開中）**:
+  * **基本通信 3 拡張**: `LxiRaw`（SCPI Raw Socket 5025 ＋ IEEE 488.2 バイナリブロック）、`LxiVxi11`（VXI-11 / ONC RPC ＋ 帯域外 STB・Lock・Trigger）、`LxiHiSlip`（HiSLIP 4880 / 同期・非同期 2ch / TLS 2.0）
+  * **LXI 拡張機能・運用拡張 3 拡張**: `LxiEvent`（LAN Event Messaging & Event Logs）、`LxiSync`（IEEE 1588 PTPv2 同期監視・未来時刻トリガ・WTB 制御）、`LxiMulti`（複数 LXI 計測器の同時セッション・並列クエリ統括）
+  * **共通標準機能（各拡張へ無償同梱）**: mDNS 自動機器スキャン、LXI XML 識別情報取得（HTTP / HTTPS）、Web UI 起動、`TermEmulator` 仮想シミュレータ連携、および **計測器の仕様書 PDF からコマンド定義 CSV を自動生成する生成 AI プロンプト**
 
-1. **LAN（LXI 規格）計測器制御エクステンション群（VISA レス・選択購入型独立拡張）**:
-   * **概要**: 外部 VISA ドライバ（NI-VISA / Keysight IO Libraries 等）や Bonjour を一切使わず、OS・.NET 標準機能のみで LXI 規格対応の LAN 計測器を制御できる独立エクステンション群を企画中です。一括パッケージではなく、現場で必要な機能のみを選択購入できる構成を採用します。
-   * **独立ラインナップ（企画中）**:
-     * **基本通信 3 拡張**: `LxiRaw`（SCPI Raw Socket 5025 ＋ IEEE 488.2 バイナリブロック）、`LxiVxi11`（VXI-11 / ONC RPC ＋ 帯域外 STB・Lock・Trigger）、`LxiHiSlip`（HiSLIP 4880 / 同期・非同期 2ch / TLS 2.0）
-     * **LXI 拡張機能・運用拡張 3 拡張**: `LxiEvent`（LAN Event Messaging & Event Logs）、`LxiSync`（IEEE 1588 PTPv2 同期監視・未来時刻トリガ・WTB 制御）、`LxiMulti`（複数 LXI 計測器の同時セッション・並列クエリ統括）
-     * **共通標準機能（各拡張へ無償同梱）**: mDNS 自動機器スキャン、LXI XML 識別情報取得（HTTP / HTTPS）、Web UI 起動、`TermEmulator` 仮想シミュレータ連携、および **計測器の仕様書 PDF からコマンド定義 CSV を自動生成する生成 AI プロンプト（用意予定）**
-2. **無線・IoT 計測エクステンション（`BLE` / `Wireless`）**:
+#### 🚀 Term エクステンション拡張ロードマップ（今後の機能拡張予定）
+TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）による高い拡張性を備えており、製造現場や開発環境からのニーズに応じて、以下の無線・IoT 機器制御エクステンションを順次開発・拡張していく予定です。
+
+1. **無線・IoT 計測エクステンション（`BLE` / `Wireless`）**:
    * **概要**: Bluetooth Low Energy (BLE) GATT 通信や Bluetooth SPP による無線センサ・IoT デバイスのリアルタイムデータ収集。
    * **想定機能**: BLE アドバタイズパケットの受信、GATT サービス / キャラクタリスティックの自動検出、Notify / Read による Excel セル自動記録。
 
@@ -283,7 +284,7 @@ TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）による高い拡�
 >   * **CONTEC 製（`CGPIB.DLL`）**: Excel 32bit 環境では完全動作。Excel 64bit 環境での実機通信には CONTEC 公式の 64bit 対応ドライバー（API-GPIB x64）の導入が必須となります。
 >   * **Interface 製（`gpc4304.dll`）**: Excel 32bit 環境では完全動作。Interface 製ライブラリは 32bit 専用（サポート終了）のため Excel 64bit 環境からは直接ロードできません（実機自動測定時は Excel 32bit 環境での運用が必須）。
 > * **TermAddIn**:
->   * .NET Framework 標準のマネージド通信コンポーネント（`System.IO.Ports` / `System.Net.Sockets`）を採用しているため、外部ネイティブ DLL に依存しません。Excel 32bit 環境 / Excel 64bit 環境のいずれでも、7大ドメイン（Modbus, Melco, MelcoMC, Omron, Keyence, Comm, Telnet）すべてが完全動作します。
+>   * .NET Framework 標準のマネージド通信コンポーネント（`System.IO.Ports` / `System.Net.Sockets`）を採用しているため、外部ネイティブ DLL に依存しません。Excel 32bit 環境 / Excel 64bit 環境のいずれでも、全 13 ドメイン（Modbus, Melco, MelcoMC, Omron, Keyence, Comm, Telnet, LxiRaw, LxiVxi11, LxiHiSlip, LxiEvent, LxiSync, LxiMulti）すべてが完全動作します。
 >   * さらに、実機シリアル機器がない環境での事前開発・通信デバッグ時も、公式無償ツール **[c2c](https://github.com/Monaca-App/c2c)** を併用することで、カーネルドライバの導入や管理者権限なしに仮想 COM 折り返し通信およびリアルタイム電文監視を行えます。
 
 
