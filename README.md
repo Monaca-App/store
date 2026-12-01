@@ -25,11 +25,19 @@ flowchart TD
         Row["[ 実行 ] | Wait(ms) | Command (命令) | Result (取得結果) | Param 1 | Param 2 ..."]
     end
 
-    Excel --> Gpib["【 GpibAddIn 】 GPIB 計測器・電源制御アドイン"]
-    Excel --> Term["【 TermAddIn 】 シリアル・ネットワーク・PLC 総合通信アドイン"]
+    Excel --> Gpib["【 GpibAddIn 】 GPIB 計測器・電源制御アドイン (公開中)"]
+    Excel --> Term["【 TermAddIn 】 シリアル・ネットワーク・PLC 総合通信アドイン (公開中)"]
+    Excel -. 将来展開 .-> FutureAddIns
 
     subgraph GpibDetails ["Gpib 制御対象ハードウェア"]
         Gpib --> GpibDev["GPIB (IEEE-488) 通信（CONTEC / Interface 対応） ／ マルチメータ・オシロスコープ・直流安定化電源・電子負荷"]
+    end
+
+    subgraph FutureAddIns ["【 独立 Core Add-In 群（公開予定・企画中） 】"]
+        direction LR
+        Vision["【 VisionAddIn ＋ 機能別アドオン群 (公開予定) 】 検査工程・外観自動化 ／ Barcode・Color・Inspect・7Seg・Ocr・Measure・AI"]
+        Db["【 DBAddIn ＋ DB 別アドオン群 (公開予定) 】 データベース連携・トレーサビリティ ／ SQLite・SqlServer・PostgreSQL・MySQL・Oracle・ODBC 等"]
+        DioAio["【 DIOAddIn / AIOAddIn (企画中) 】 デジタル・アナログ I/O ボード制御 ／ CONTEC・Interface・NI・Advantech 等"]
     end
 
     subgraph TermArchitecture ["Term プラグイン・エクステンション体系（ExtAnalysis）"]
@@ -57,9 +65,11 @@ flowchart TD
             LxiMulti["LAN 計測器・運用拡張 ／ LxiMulti (マルチ機器同時並列制御)"]
         end
 
-        subgraph ExtFuture ["【 将来拡張エクステンション群（順次追加予定） 】"]
+        subgraph ExtFuture ["【 将来拡張エクステンション群（企画・検討中） 】"]
             direction LR
-            IoT["無線・IoT 計測 ／ BLE / IoT センサ"]
+            FutureComm["計測・通信補完 ／ USBTMC (USB488) / SSH・SFTP"]
+            FutureFA["スマートFA・IT連携 ／ OPC UA / HTTP・MQTT / 海外PLC / SNMP"]
+            FutureAuto["車載・無線 ／ CAN・CAN-FD / BLE・IoT"]
         end
     end
 ```
@@ -82,8 +92,8 @@ flowchart TD
 5. **お好みスタイルの保存＆テンプレート化**
    * セルの背景色、罫線、フォント、列幅などをカスタマイズした上で「スタイル保存」を行えば、次回以降も現場標準のデザインでシーケンスを作成できます。
 6. **統一された操作体系**
-   * Gpib でも Term でも、すべてのシリーズ製品で共通の UI 設計・リボン構成・データフォーマットを採用。
-     1つのアドインを習得すれば、他のデバイス制御も迷わず導入できます。
+   * `GpibAddIn`・`TermAddIn` はもちろん、今後展開する `DIOAddIn` / `AIOAddIn`・`CameraAddIn / VisionAddIn`・`DBAddIn` まで、すべてのシリーズ製品で共通の UI 設計・リボン構成・データフォーマットを採用。
+     1つのアドインを習得すれば、他のデバイス制御や工程自動化も迷わず導入できます。
 7. **多言語UI対応（グローバル運用）**
    * 画面表示言語を「日本語」「英語」「自動判別（OS設定準拠）」からいつでもワンクリックで切り替え可能。
      海外拠点や外国人エンジニアが在籍する測定現場でもスムーズに運用できます。
@@ -102,12 +112,14 @@ flowchart TD
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **Gpib** | **GpibAddIn** | **GPIB (IEEE-488)**<br>CONTEC / Interface 対応 | **公開中** | **常時試用可**<br>*(10分間試用可)* | デジタルマルチメータ、オシロスコープ、直流安定化電源、電子負荷などの自動測定・データ収集 | [詳細を見る](https://github.com/Monaca-App/GpibAddIn) |
 | **Term** | **TermAddIn** | **シリアル・ネットワーク・PLC 総合通信基盤**<br>基本通信エンジン＋プラグイン型エクステンション連携 | **公開中** | **常時試用可**<br>*(10分間試用可)* | Excel 上から多様な通信プロトコルを統合制御する通信プラットフォームアドイン | [詳細を見る](https://github.com/Monaca-App/TermAddIn) |
+| **公開予定** | **VisionAddIn**<br>*(＋ 機能別独立アドオン群)* | **外観・画像検査基盤＋選択購入型機能アドオン**<br>`VisionAddIn_Barcode` / `Color` / `Inspect` / `7Seg` / `Ocr` / `Measure` / `AI` | **公開予定**<br>*(設計・開発中)* | **常時試用可**<br>*(10分間試用可予定)* | 必要な検査機能だけを選択導入。QR/バーコード読取、LED 点灯色判定、7 セグ OCR、部品有無・寸法計測、エビデンス画像自動貼付 | 設計中 |
+| **公開予定** | **DBAddIn**<br>*(＋ DB 別独立アドオン群)* | **データベース連携基盤＋選択購入型 DB アドオン**<br>`DBAddIn_SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `Access` / `ODBC` 等 | **公開予定**<br>*(設計・開発中)* | **常時試用可**<br>*(10分間試用可予定)* | 必要な DB アドオンだけを選択導入。規格マスタ自動取得、測定値・波形・画像の DB 自動登録、LAN 断絶時のローカル SQLite 自動退避・復旧時再送 | 設計中 |
 | *将来拡張* | **DIOAddIn** | **Digital I/O (DIO)**<br>絶縁デジタル入出力カード等 | 企画中 | 公開時に設定 | リレー制御、スイッチ状態検知、シリンダ動作制御、製造ラインのインターロック監視 | 準備中 |
 | *将来拡張* | **AIOAddIn** | **Analog I/O (AIO)**<br>A/D変換、D/A変換ユニット | 企画中 | 公開時に設定 | 電圧・電流のリアルタイムロギング、各種センサ（温度・圧力・歪み）モニタリング、アナログ波形出力 | 準備中 |
 
 ### 2. Term 通信エクステンション・ラインナップ（Term Extensions）
 
-TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチャを採用しており、通信規格や制御機器ごとのエクステンションを追加・切り替えて柔軟に機能を拡張できます。現在公開中の 13 種エクステンション（汎用通信・PLC 7 種 ＋ LAN（LXI 規格）計測器制御 6 種）に加え、今後も各種無線通信など多彩なエクステンションを順次拡張・提供予定です。
+TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチャを採用しており、通信規格や制御機器ごとのエクステンションを追加・切り替えて柔軟に機能を拡張できます。現在公開中の 13 種エクステンション（汎用通信・PLC 7 種 ＋ LAN（LXI 規格）計測器制御 6 種）に加え、今後も USBTMC（USB 計測器）・SSH/SFTP・OPC UA・HTTP/MQTT・CAN/CAN-FD・BLE など多彩なエクステンションを順次拡張・提供予定です。
 
 | 分類（カテゴリ） | エクステンション名 | 対象プロトコル / 仕様 | 提供状況 | 主な対象機器・用途 | リンク |
 | :--- | :--- | :--- | :---: | :--- | :---: |
@@ -124,7 +136,12 @@ TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）アーキテクチ�
 | **LAN 計測器・LXI 拡張** | **LxiEvent エクステンション**<br>(`TermAnalysis.LxiEvent`) | LXI Event Messaging (UDP 224.0.23.159:5044 / TCP), LXI Event Logs | **公開中** | ハードウェア配線なしでの複数機器 LAN イベント同期トリガ・イベントログ時系列収集 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
 | **LAN 計測器・LXI 拡張** | **LxiSync エクステンション**<br>(`TermAnalysis.LxiSync`) | IEEE 1588 PTPv2 時刻同期監視, Timestamped Data 整列, Wired Trigger Bus (WTB) | **公開中** | 複数計測器の PTP 同期確認、未来時刻指定の一斉トリガ、WTB (`LXI0`〜`LXI7`) 制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiSync) |
 | **LAN 計測器・運用拡張** | **LxiMulti エクステンション**<br>(`TermAnalysis.LxiMulti`) | マルチ LXI 計測器 同時セッション・エイリアス管理・並列クエリ | **公開中** | 電源＋DMM＋オシロ等の複数 LAN 計測器の一括接続・一斉トリガ・並列自動測定 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
-| *無線・IoT 拡張 (企画中)* | **BLE / IoT エクステンション** | Bluetooth Low Energy, Bluetooth SPP | 企画中 | 無線環境センサ、スマート測定機器、IoT 治具からのリアルタイムロギング | 準備中 |
+| *計測・通信補完 (企画中)* | **USBTMC エクステンション**<br>(`TermAddIn_USBTMC`) | USBTMC Rev 1.0 / USB488（WinUSB 直接制御・VISA 不要） | 企画中 | USB 接続 DMM・オシロ・電源等の軽量自動計測（GPIB / LAN / USB / Serial 4 大 I/F 制覇） | 準備中 |
+| *計測・通信補完 (企画中)* | **SSH / SFTP エクステンション**<br>(`TermAddIn_SSH`) | SSH-2（対話シェル＋単発 Exec）、SFTP、秘密鍵・DPAPI 認証 | 企画中 | Telnet 禁止環境における組込み Linux・ネットワーク機器・検査サーバの自動操作とログ回収 | 準備中 |
+| *スマート FA・IT (企画中)* | **OPC UA / HTTP・MQTT エクステンション**<br>(`TermAddIn_OPCUA` / `HTTP` / `MQTT`) | OPC UA Client、REST API / Webhook、MQTT v3.1.1 / v5.0 | 企画中 | スマートファクトリー設備連携、社内 MES・クラウド連携、Teams / Slack 異常通知 | 準備中 |
+| *海外 PLC・監視 (企画中)* | **Siemens / EtherNet/IP / SNMP 拡張**<br>(`TermAddIn_Siemens` / `EtherNetIP` / `SNMP`) | Siemens S7、EtherNet/IP (CIP)、SNMP v1/v2c/v3 | 企画中 | 外資系・輸出設備の PLC 制御、ネットワーク機器・UPS・PDU の自動監視試験 | 準備中 |
+| *車載・産業バス (企画中)* | **CAN / CAN-FD エクステンション**<br>(`TermAddIn_CAN`) | CAN 2.0 / CAN-FD / LIN（PEAK / Kvaser / CONTEC / Vector 等） | 企画中 | 車載 ECU・EV バッテリ（BMS）・モータ制御基板の評価試験、DBC 物理値変換 | 準備中 |
+| *無線・IoT 拡張 (企画中)* | **BLE / IoT エクステンション**<br>(`TermAddIn_BLE`) | Bluetooth Low Energy (GATT Client / Notify), Bluetooth SPP | 企画中 | 無線環境センサ、スマート測定機器、IoT 治具からのリアルタイムロギング | 準備中 |
 
 ### 3. 開発支援・通信テスト・仮想エミュレーションツール（Companion & Simulation Tools）
 
@@ -245,25 +262,47 @@ TermAddIn は、Excel ワークシート上からプログラミング（VBA）�
   * **共通標準機能（各拡張へ無償同梱）**: mDNS 自動機器スキャン、LXI XML 識別情報取得（HTTP / HTTPS）、Web UI 起動、`TermEmulator` 仮想シミュレータ連携、および **計測器の仕様書 PDF からコマンド定義 CSV を自動生成する生成 AI プロンプト**
 
 #### 🚀 Term エクステンション拡張ロードマップ（今後の機能拡張予定）
-TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）による高い拡張性を備えており、製造現場や開発環境からのニーズに応じて、以下の無線・IoT 機器制御エクステンションを順次開発・拡張していく予定です。
-
-1. **無線・IoT 計測エクステンション（`BLE` / `Wireless`）**:
-   * **概要**: Bluetooth Low Energy (BLE) GATT 通信や Bluetooth SPP による無線センサ・IoT デバイスのリアルタイムデータ収集。
-   * **想定機能**: BLE アドバタイズパケットの受信、GATT サービス / キャラクタリスティックの自動検出、Notify / Read による Excel セル自動記録。
+TermAddIn は、機能ドメイン単一 DLL（ExtAnalysis）による高い拡張性を備えており、製造・評価・開発現場からのニーズに応じて、USBTMC（USB 計測器）・SSH/SFTP・OPC UA・HTTP/MQTT・CAN/CAN-FD・BLE・データベース連携などのエクステンションを順次開発・展開していく予定です（詳細は下記の [将来展望・拡張ロードマップ](#-将来展望拡張ロードマップ企画検討中) をご参照ください）。
 
 👉 **[TermAddIn の機能詳細・取扱説明はこちら（公開中）](https://github.com/Monaca-App/TermAddIn)**
 
 ---
 
-### 🥉 将来展開予定の製品シリーズ（企画・検討中）
+## 🚀 将来展望・拡張ロードマップ（企画・検討中）
 
-#### 🔹 DIOAddIn (デジタル入出力制御)
-* Excel シートのセル値（`0`/`1` や `ON`/`OFF`）を直接 DIO ポートへ出力、または入力ポートのビット状態をセルへ監視・展開。
-* 治具のクランプ制御、ワーク検出センサの判定、PASS/FAIL 判定用シグナルタワー点灯などに最適。
+Monaca アプリ工房では、「**Excel（`.xlsx`）を、計測・制御・外観検査・データ管理まで一気通貫で担う統合コンソールへ**」を長期ビジョンとして、以下の新アドイン・エクステンション群を企画・検討しています。導入障壁を抑えた **通常 PC 完結型** と、専門ハードウェアの性能を引き出す **拡張ボード・専用アダプタ連携型** の 2 軸で順次展開を予定しています。
 
-#### 🔹 AIOAddIn (アナログ入出力制御)
-* A/D 変換ボードと直結し、サンプリングレートを指定した電圧・電流波形を Excel 上にダイレクト取得。
-* チャネルごとの物理量変換（ゲイン・オフセット計算）も Excel の数式と連携可能。
+### 1. 通常 PC のみで導入可能（拡張ボード不要・標準 LAN / USB / Bluetooth 完結）
+
+| カテゴリ | 候補製品・拡張名 | 主な対応仕様・機能 | 想定ユースケース |
+| :--- | :--- | :--- | :--- |
+| **計測器・通信 I/F 補完** | **`TermAddIn_USBTMC`** | USBTMC / USB488（WinUSB 直接制御・VISA 不要） | DMM・オシロ・電源等の USB 直結計測（GPIB / LAN / USB / Serial 4 大計測 I/F の完全制覇） |
+| | **`TermAddIn_SSH`** | SSH-2（対話シェル・単発 Exec）＋ SFTP | Telnet 禁止環境における組込み Linux・Raspberry Pi・ネットワーク機器の自動操作・ログ回収 |
+| **スマート FA・IT 連携** | **`TermAddIn_OPCUA`** | OPC UA Client（Read / Write / Browse / Subscription） | ベンダー横断のスマートファクトリー設備・最新 PLC・産業用ロボット連携 |
+| | **`TermAddIn_HTTP` / `MQTT`** | REST API / JSON / Webhook、MQTT v3.1.1 / v5.0 | 検査結果の社内 MES・クラウド送信、異常時の Teams / Slack 自動通知、IoT 連携 |
+| | **`TermAddIn_Siemens` / `EtherNetIP`** | Siemens S7 プロトコル、EtherNet/IP (CIP) | 外資系工場・輸出向け設備の海外主要 PLC 制御 |
+| | **`TermAddIn_SNMP`** | SNMP v1 / v2c / v3（Get / Walk / Set / Trap） | ネットワーク機器・UPS・インテリジェント PDU・環境監視装置の自動試験 |
+| **無線・IoT 計測** | **`TermAddIn_BLE`** | Bluetooth Low Energy（GATT Client / Notify） | 無線温湿度計・電力ロガー・IoT センサからのリアルタイムデータ収集 |
+| **検査工程・外観自動化** | **`VisionAddIn` ＋ 機能別アドオン群**<br>(`VisionAddIn_Barcode` / `Color` / `Inspect` / `7Seg` / `Ocr` / `Measure` / `AI`) | 撮像・ROI 基盤＋検査機能ごとの選択購入型プラグイン DLL（依存ライブラリ完全分離・個別ライセンス） | QR / バーコード読取、LED 点灯色判定、旧型計器の 7 セグ OCR、部品有無・差分・寸法計測、ONNX AI 推論、合否枠付きエビデンス画像のセル自動貼付 |
+| **データベース連携・トレーサビリティ** | **`DBAddIn` ＋ DB 別アドオン群**<br>(`DBAddIn_SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `Access` / `ODBC` 等) | DB ごとに独立した選択購入型プラグイン DLL（依存ドライバ完全分離・個別ライセンス） | 規格マスタ自動取得 ➔ 自動計測 ➔ 結果・波形・画像の DB 自動登録、LAN 断絶時のローカル SQLite 自動退避・復旧時再送、DPAPI 暗号化プロファイル管理 |
+
+### 2. 拡張ボード・専用アダプタ連携（FA ライン・車載評価・高信頼システム向け）
+
+| 候補製品・拡張名 | 対象インターフェース・用途 | 対応予定・対応可能メーカー例 |
+| :--- | :--- | :--- |
+| **`DIOAddIn`** | **絶縁デジタル入出力（DIO）**<br>リレー切替、治具クランプ制御、ワーク検出、シグナルタワー点灯 | CONTEC（`API-DIO`）、Interface（`GPG-2000`）、NI（`NI-DAQmx`）、Advantech（`DAQNavi`）、ADLINK、Measurement Computing（MCC）、ライフトロン、アドバネット、ヒューマンデータ 等 |
+| **`AIOAddIn`** | **アナログ入出力（A/D・D/A・DAQ）**<br>多点電圧・電流・温度・歪みリアルタイムロギング、アナログ波形出力 | CONTEC（`API-AIO`）、Interface（`GPG-3100/3300`）、NI（`NI-DAQmx`）、Advantech（`DAQNavi`）、MCC、ADLINK、LabJack、Keysight USB DAQ 等 |
+| **`TermAddIn_CAN`** | **車載・産業バス（CAN / CAN-FD / LIN）**<br>車載 ECU 評価、EV バッテリ（BMS）監視、モータ制御基板試験、DBC 物理値変換 | PEAK-System（`PCAN-Basic`）、Kvaser（`CANlib`）、CONTEC（`API-CAN`）、Vector（`XL Driver`）、IXXAT、Intrepid、ESD、Softing、汎用 SLCAN アダプタ 等 |
+
+### 3. 実機なし検証・シミュレータ対応方針（導入前の安心試用）
+
+今後の新規アドイン・エクステンションにおいても、現行シリーズと同様に **「実機ハードウェアが手元にない環境でも机上で動作確認・10 分間試用ができること」** を基本方針とします。
+
+* **ネットワーク・IT 系拡張**: `TermEmulator` 仮想スレーブやローカルモックサーバ（OpenSSH / Mosquitto / OPC UA シミュレータ等）で実機なし検証に対応。
+* **外観検査・DB 連携**: テスト画像ファイル入力モード（仮想カメラ対応）およびサーバ不要の SQLite ローカル DB により、PC 単体で全機能を試用可能。
+* **拡張ボード・CAN 系**: 各メーカー公式デモデバイス（CONTEC `API-DIO`/`API-AIO` デモデバイス、Kvaser / Vector 仮想 CAN バス等）への対応に加え、アドイン内蔵の仮想シミュレータモードによりボード未装着 PC でもシーケンス作成・検証が可能。
+
+> ※ 上記は現時点の企画・検討ロードマップであり、優先順位や仕様は現場からのご要望・フィードバックに応じて柔軟に調整します。ご要望の機器・プロトコルがございましたら、GitHub Issue またはお問い合わせ窓口よりお気軽にお寄せください。
 
 ---
 
