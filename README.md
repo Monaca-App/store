@@ -86,8 +86,8 @@ flowchart TD
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **公開中** | **GpibAddIn** | **GPIB (IEEE-488)**<br>CONTEC / Interface 対応 | **常時試用可**<br>*(10分間試用可)* | デジタルマルチメータ、オシロスコープ、直流安定化電源、電子負荷などの自動測定・データ収集 | [詳細を見る](https://github.com/Monaca-App/GpibAddIn) |
 | **公開中** | **TermAddIn** | **シリアル・ネットワーク・PLC・LXI 総合通信基盤**<br>基本通信エンジン＋選択購入型 13 拡張連携 | **常時試用可**<br>*(10分間試用可)* | Excel 上から多様な通信プロトコル・PLC・LAN 計測器を VISA 不要で統合制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn) |
-| **公開予定**<br>*(設計中)* | **VisionAddIn**<br>*(＋ 機能別 7 アドオン)* | **検査工程・外観自動化基盤**<br>`Barcode` / `Color` / `Inspect` / `7Seg` / `Ocr` / `Measure` / `AI` | **常時試用可予定**<br>*(10分間試用可)* | 必要な検査機能だけを選択導入。QR/バーコード読取、LED 点灯色判定、7 セグ OCR、部品有無・寸法計測、エビデンス画像自動貼付 | 設計中 |
-| **公開予定**<br>*(設計中)* | **DBAddIn**<br>*(＋ DB 別 9 アドオン)* | **データベース連携・トレーサビリティ基盤**<br>`SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `Access` / `ODBC` 等 | **常時試用可予定**<br>*(10分間試用可)* | 必要な DB アドオンだけを選択導入。規格マスタ自動取得、測定値・波形・画像の DB 自動登録、LAN 断絶時のローカル SQLite 自動退避・復旧時再送 | 設計中 |
+| **公開予定**<br>*(設計中)* | **VisionAddIn**<br>*(＋ 機能別 7 アドオン)* | **検査工程・外観自動化基盤**<br>`Barcode` / `Color` / `Inspect` / `7Seg` / `Ocr` / `Measure` / `AI` | **常時試用可予定**<br>*(10分間試用可)* | 必要な検査機能だけを選択導入。QR/バーコード読取、LED 点灯色判定、7 セグ OCR、部品有無・寸法計測、エビデンス画像自動貼付 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn) |
+| **公開予定**<br>*(設計中)* | **DBAddIn**<br>*(＋ DB 別 9 アドオン)* | **データベース連携・トレーサビリティ基盤**<br>`SQLite` / `SqlServer` / `PostgreSQL` / `MySQL` / `Oracle` / `Access` / `ODBC` 等 | **常時試用可予定**<br>*(10分間試用可)* | 必要な DB アドオンだけを選択導入。規格マスタ自動取得、測定値・波形・画像の DB 自動登録、LAN 断絶時のローカル SQLite 自動退避・復旧時再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
 
 ### 2. TermAddIn 通信エクステンション（公開中 全 13 種）
 
@@ -129,7 +129,9 @@ flowchart TD
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **シリアル・LAN 中継** | **c2c** | **ドライバ不要 仮想ヌルモデム・Ethernet 中継＆通信モニター**<br>仮想 COM ペア / 8 ピン結線 / TCP・UDP 中継 | **無償提供** | カーネルドライバ・管理者権限・OS 再起動一切不要。`TermAddIn` シリアル 5 ドメインのポート選択に自動連携し、HEX / ASCII 電文をリアルタイム監視・CSV 保存 | [詳細を見る](https://github.com/Monaca-App/c2c) |
 | **仮想機器・PLC 模擬** | **TermEmulator** | **汎用仮想デバイス＆マルチベンダ PLC スレーブ・エミュレータ**<br>全 10 通信・プロキシ / 12 種プロトコル仮想スレーブ / 異常注入 / 自動モック | **公開中**<br>*(10分間試用可)* | SCPI 標準 5 プリセット、汎用ルール＆7 種チェックサム自動応答、遅延・無応答・破損の異常系テスト、通信ログからの 1 クリック自動モック生成、および既存 `TermAddIn_*.License` 共用対応の 12 種仮想スレーブを提供 | [詳細を見る](https://github.com/Monaca-App/TermEmulator) |
-| **構文検証・仕様書化** | **SeqAnalyzer** | **シーケンスファイル解析＆多言語仕様書 (`.Md`) 自動生成ツール**<br>GUI（3 ペイン・D&D 対応） / CLI デュアル構成・CSV / TSV / `.xml`（キャッシュ）・複数ファイル分割構成対応 | **設計中**<br>*(公開予定)* | 各エクステンション DLL の文法定義を動的ロードし、複数ファイル横断の構文チェック・ **必要エクステンション導入有無＆ライセンス有効性の一括検査** 、および Mermaid フロー図付き多言語仕様書（統合 1 冊／`INDEX.md` 分割リンク・日英併記）の完全オフライン自動生成を提供 | 設計中 |
+| **構文検証・仕様書化** | **SeqAnalyzer** | **シーケンスファイル解析＆多言語仕様書 (`.Md`) 自動生成ツール**<br>GUI（3 ペイン・D&D 対応） / CLI デュアル構成・CSV / TSV / `.xml`（キャッシュ）・複数ファイル分割構成対応 | **設計中**<br>*(公開予定)* | 各エクステンション DLL の文法定義を動的ロードし、複数ファイル横断の構文チェック・ **必要エクステンション導入有無＆ライセンス有効性の一括検査** 、および Mermaid フロー図付き多言語仕様書（統合 1 冊／`INDEX.md` 分割リンク・日英併記）の完全オフライン自動生成を提供 | [詳細を見る](https://github.com/Monaca-App/SeqAnalyzer) |
+| **DB 変換・仮想模擬** | **DbEmulator** | **データベース・インタフェース変換＆仮想 DB エミュレータ**<br>全 8 モード / PG・MySQL・TDS・HTTP・Pipe 受付 / SQL 方言変換 / Access 相互ブリッジ / 6 大障害注入 | **設計中**<br>*(公開予定)* | 本番 DB 不要の内蔵仮想 DB（4 種標準プリセット）と異種 DB 間のプロトコル／SQL 方言リアルタイム変換を提供。32/64bit Access・ODBC ワーカー分離、`DBAddIn` 退避キュー検証、および既存 `DBAddIn_*.License` 全 9 種との相互共用に対応 | [詳細を見る](https://github.com/Monaca-App/DbEmulator) |
+| **仮想カメラ・異常注入** | **VisionEmulator** | **仮想カメラ・映像生成＆光学異常注入エミュレータ**<br>全 7 モード / HTTP MJPEG・Folder・Pipe 出力 / 5 種合成ワーク / 6 大光学異常注入 / 混同行列ベンチマーク | **設計中**<br>*(公開予定)* | 実機カメラ・仮想ドライバ不要で LED / 7 セグ / QR / 基板 / OCR 合成映像を配信し、露出・ぼけ・ズレ・欠陥をリアルタイム注入。既存 `VisionAddIn_*.License` 全 7 種と共用した見逃し率 0% 回帰ベンチマークを提供 | [詳細を見る](https://github.com/Monaca-App/VisionEmulator) |
 
 ※ 各個別製品・ツールの詳細な取扱説明や最新リリースのダウンロードについては、上記リンクより各公開リポジトリをご確認ください。
 
@@ -200,33 +202,33 @@ flowchart LR
 
 撮像・AE/AWB/AF 固定・ROI 管理・Excel 自動貼付を担う本体基盤と、必要な検査機能だけを選択導入できる 7 つの独立アドオンで構成します（内蔵テスト画像入力モードによりカメラ未接続 PC でも全機能を検証可能）。
 
-| 区分 | 本体 / アドオン名 | 同梱コマンド | 主な機能・用途 |
-| :---: | :--- | :--- | :--- |
-| **本体** | **`VisionAddIn`** | `Cam_Open` / `Close` / `Capture` / `PasteToCell` / `SetROI` | ライブプレビュー、AE/AWB/AF 固定、ROI 管理、アノテーション描画、Excel セル自動貼付 |
-| **機能拡張** | **`VisionAddIn_Barcode`** | `Vis_ReadBarcode` | QR / DataMatrix / Code128 / JAN 等の 1D・2D コード読取 |
-| **機能拡張** | **`VisionAddIn_Color`** | `Vis_CheckColor` | HSV 色空間による LED 点灯色（赤/緑/青/黄/白/消灯）・点滅周期判定 |
-| **機能拡張** | **`VisionAddIn_Inspect`** | `Vis_CheckPresence`, `Vis_DiffCheck` | テンプレートマッチングによる部品有無・極性判定、良品マスター差分比較 |
-| **機能拡張** | **`VisionAddIn_7Seg`** | `Vis_Read7Seg` | 通信ポートを持たない旧型計測器・温調器の 7 セグメント数値読取 |
-| **機能拡張** | **`VisionAddIn_Ocr`** | `Vis_Ocr` | 液晶表示・製品銘板・ロット印字の文字認識（日英対応） |
-| **機能拡張** | **`VisionAddIn_Measure`** | `Vis_MeasureDim` | 事前校正スケール（mm/px）に基づく 2 点間距離・外径・面積・傾き計測 |
-| **機能拡張** | **`VisionAddIn_AI`** | `Vis_OnnxInfer` | ONNX Runtime による外観良品／不良品 AI 推論・異常検知 |
+| 区分 | 本体 / アドオン名 | 同梱コマンド | 主な機能・用途 | リンク |
+| :---: | :--- | :--- | :--- | :---: |
+| **本体** | **`VisionAddIn`** | `Cam_Open` / `Close` / `Capture` / `PasteToCell` / `SetROI` | ライブプレビュー、AE/AWB/AF 固定、ROI 管理、アノテーション描画、Excel セル自動貼付 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn) |
+| **Read** | **`VisionAddIn_Barcode`** | `Vis_ReadBarcode` | QR / DataMatrix / Code128 / JAN 等の 1D・2D コード読取 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_Barcode) |
+| **Read** | **`VisionAddIn_7Seg`** | `Vis_Read7Seg` | 通信ポートを持たない旧型計測器・温調器の 7 セグメント数値読取 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_7Seg) |
+| **Read** | **`VisionAddIn_Ocr`** | `Vis_Ocr` | 液晶表示・製品銘板・ロット印字の文字認識（日英対応） | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_Ocr) |
+| **Inspect** | **`VisionAddIn_Color`** | `Vis_CheckColor` | HSV 色空間による LED 点灯色（赤/緑/青/黄/白/消灯）・点滅周期判定 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_Color) |
+| **Inspect** | **`VisionAddIn_Inspect`** | `Vis_CheckPresence`, `Vis_DiffCheck` | テンプレートマッチングによる部品有無・極性判定、良品マスター差分比較 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_Inspect) |
+| **Inspect** | **`VisionAddIn_Measure`** | `Vis_MeasureDim` | 事前校正スケール（mm/px）に基づく 2 点間距離・外径・面積・傾き計測 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_Measure) |
+| **AI** | **`VisionAddIn_AI`** | `Vis_OnnxInfer` | ONNX Runtime による外観良品／不良品 AI 推論・異常検知 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn_AI) |
 
 #### ② `DBAddIn`（データベース連携・トレーサビリティ：本体基盤 ＋ DB 別独立アドオン 9 種）
 
 共通 14 コマンド・Windows DPAPI 暗号化プロファイル（シート平文パスワード禁止）・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時のローカル SQLite 退避キュー（Store & Forward）を本体基盤へ集約し、利用する DB ごとに独立アドオンを選択導入できます。
 
-| 区分 | 本体 / アドオン名 | 対象データベース / 接続方式 | 主な用途・特徴 |
-| :---: | :--- | :--- | :--- |
-| **本体基盤** | **`DBAddIn`** *(無償同梱)* | 共通 14 コマンド・DPAPI・Read-Only・退避キュー | 規格 `Db_Lookup`、ノーコード `Db_InsertRow`/`Upsert`、2 次元配列展開、BLOB 保存、冪等再送 |
-| **DB 拡張** | **`DBAddIn_SQLite`** | SQLite（WAL モード） | サーバ不要のローカル単体ロギング、オフライン現場、試用・デモ環境 |
-| **DB 拡張** | **`DBAddIn_SqlServer`** | SQL Server / Express / LocalDB | 国内工場標準・Windows AD 統合認証対応の基幹トレーサビリティ連携 |
-| **DB 拡張** | **`DBAddIn_PostgreSQL`** | PostgreSQL（＋ TimescaleDB） | オープンソース標準 RDB・JSONB 柔軟格納・時系列拡張対応 |
-| **DB 拡張** | **`DBAddIn_ODBC`** | 汎用 ODBC | IBM Db2 / SAP HANA / Firebird / 社内独自 DB への汎用ブリッジ |
-| **DB 拡張** | **`DBAddIn_MySQL`** | MySQL / MariaDB | 中小製造業・Web 連携・組込み系検査システム向け |
-| **DB 拡張** | **`DBAddIn_Oracle`** | Oracle Database（マネージド単体 DLL） | 大手製造業・半導体工場の基幹 MES 連携（Oracle Client 導入不要） |
-| **DB 拡張** | **`DBAddIn_Access`** | Microsoft Access（`.accdb` / `.mdb`） | 既存製造現場の Access 資産連携・段階的移行支援 |
-| **DB 拡張** | **`DBAddIn_DuckDB`** | DuckDB | 大量波形・CSV・Parquet ファイルの超高速集計・分析 |
-| **DB 拡張** | **`DBAddIn_InfluxDB`** | InfluxDB（Line Protocol / Flux） | 温度・電圧・振動などの長時間時系列ロギング・Grafana 可視化連携 |
+| 区分 | 本体 / アドオン名 | 対象データベース / 接続方式 | 主な用途・特徴 | リンク |
+| :---: | :--- | :--- | :--- | :---: |
+| **本体基盤** | **`DBAddIn`** *(無償同梱)* | 共通 14 コマンド・DPAPI・Read-Only・退避キュー | 規格 `Db_Lookup`、ノーコード `Db_InsertRow`/`Upsert`、2 次元配列展開、BLOB 保存、冪等再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
+| **Local** | **`DBAddIn_SQLite`** | SQLite（WAL モード） | サーバ不要のローカル単体ロギング、オフライン現場、試用・デモ環境 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_SQLite) |
+| **Local** | **`DBAddIn_ODBC`** | 汎用 ODBC | IBM Db2 / SAP HANA / Firebird / 社内独自 DB への汎用ブリッジ | [詳細を見る](https://github.com/Monaca-App/DBAddIn_ODBC) |
+| **Local** | **`DBAddIn_Access`** | Microsoft Access（`.accdb` / `.mdb`） | 既存製造現場の Access 資産連携・段階的移行支援 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_Access) |
+| **RDB** | **`DBAddIn_SqlServer`** | SQL Server / Express / LocalDB | 国内工場標準・Windows AD 統合認証対応の基幹トレーサビリティ連携 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_SqlServer) |
+| **RDB** | **`DBAddIn_PostgreSQL`** | PostgreSQL（＋ TimescaleDB） | オープンソース標準 RDB・JSONB 柔軟格納・時系列拡張対応 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_PostgreSQL) |
+| **RDB** | **`DBAddIn_MySQL`** | MySQL / MariaDB | 中小製造業・Web 連携・組込み系検査システム向け | [詳細を見る](https://github.com/Monaca-App/DBAddIn_MySQL) |
+| **RDB** | **`DBAddIn_Oracle`** | Oracle Database（マネージド単体 DLL） | 大手製造業・半導体工場の基幹 MES 連携（Oracle Client 導入不要） | [詳細を見る](https://github.com/Monaca-App/DBAddIn_Oracle) |
+| **Analytics** | **`DBAddIn_DuckDB`** | DuckDB | 大量波形・CSV・Parquet ファイルの超高速集計・分析 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_DuckDB) |
+| **Analytics** | **`DBAddIn_InfluxDB`** | InfluxDB（Line Protocol / Flux） | 温度・電圧・振動などの長時間時系列ロギング・Grafana 可視化連携 | [詳細を見る](https://github.com/Monaca-App/DBAddIn_InfluxDB) |
 
 #### ③ `SeqAnalyzer`（シーケンス解析＆多言語仕様書自動生成ツール）
 
@@ -236,6 +238,8 @@ flowchart LR
 | **構文・環境プリフライト** | 各エクステンション DLL の文法定義（`ISequenceGrammarProvider`）を動的ロードし、構文エラー・循環呼び出し・ファイル横断 `Open`/`Close` ペア・ **必要エクステンション導入有無＆RSA-2048 ライセンス有効性** を一括検証 |
 | **多言語 `.Md` 自動生成** | Mermaid フローチャート・引数説明付きステップ表を含む仕様書を完全オフラインで自動生成（日本語 / 英語 / 日英併記・統合 1 冊／`INDEX.md` 分割リンク出力対応） |
 | **提供形態** | 3 ペイン GUI ツール（D&D 入力・エラー行ジャンプ・ライブプレビュー）および CI / バッチ向けヘッドレス CLI のデュアル構成 |
+
+👉 **[SeqAnalyzer の製品紹介トップページはこちら（設計中）](https://github.com/Monaca-App/SeqAnalyzer)**
 
 ---
 
