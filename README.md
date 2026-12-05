@@ -183,19 +183,19 @@ flowchart LR
 
 ---
 
-## 🏢 開発元・サポート
-
-* **開発元**: [Monaca アプリ工房 (Monaca App Store)](./README.md)
-* **Copyright**: Copyright (C) Monaca App Store 2026 All rights reserved.
-* **お問い合わせ**: GitHub の Issue または各製品ページのお問い合わせ窓口までお気軽にご連絡ください。
-
----
-
 ## ⚠️ 商標・名称に関する免責事項
 
 「Monaca」の名称は当工房のマスコットキャラクター（チワワ）に由来するものであり、当工房（Monacaアプリ工房）および本サイト・本リポジトリで公開している製品群は、類似の名称を持つ以下のプロジェクト、製品、およびサービスとは一切関係がありません。
 
 * 富士通株式会社の次世代プロセッサ「[FUJITSU-MONAKA](https://global.fujitsu/ja-JP/technology/research/fujitsu-monaka)」
 * アシアル株式会社のアプリ開発プラットフォーム「[Monaca](https://ja.monaca.io/)」
+
+---
+
+## 📄 ライセンス & サポート
+
+* **開発元**: [Monaca アプリ工房 (Monaca App Store)](./README.md)
+* **Copyright**: Copyright (C) Monaca App Store 2026 All rights reserved.
+* **お問い合わせ**: GitHub の Issue または各製品ページのお問い合わせ窓口までお気軽にご連絡ください。
 
 ※ その他、記載されている会社名、製品名、サービス名などは各社の商標または登録商標です。
