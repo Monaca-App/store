@@ -74,7 +74,7 @@ flowchart TD
 | **公開中** | **GpibAddIn** | **GPIB (IEEE-488)**<br>CONTEC / Interface / デバッグ対応 | **10分間試用可** | DMM・オシロスコープ・電源・電子負荷等の自動測定・データ収集 | [詳細を見る](https://github.com/Monaca-App/GpibAddIn) |
 | **公開中** | **TermAddIn** | **シリアル・ネットワーク・PLC・LXI 総合通信**<br>本体基盤 ＋ 選択購入型 13 拡張 | **10分間試用可** | RS-232C・Telnet・主要 5 種 PLC・LXI 6 拡張を VISA 不要で統合制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn) |
 | **公開予定** | **VisionAddIn** | **検査工程・外観自動化**<br>本体基盤 ＋ 選択購入型 7 拡張 | **10分間試用可** | QR/バーコード・7 セグ・OCR・LED 色判定・外観検査・寸法計測・AI 推論、エビデンス画像自動貼付 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn) |
-| **公開予定** | **DBAddIn** | **データベース連携・トレーサビリティ**<br>本体基盤 ＋ 選択購入型 9 拡張 | **10分間試用可** | 規格マスタ取得、測定値・波形・画像の DB 自動登録、DPAPI 認証、LAN 断絶時ローカル SQLite 退避・自動再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
+| **公開予定** | **DBAddIn** | **データベース連携・トレーサビリティ**<br>本体基盤 ＋ 選択購入型 9 拡張 | **10分間試用可** | 規格マスタ取得、測定値・波形・画像の DB 自動登録、DPAPI 認証、LAN 断絶時 DPAPI 暗号化 XML 退避・自動再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
 
 ### 2. 開発支援・通信テスト・シーケンス解析ツール
 
@@ -115,7 +115,7 @@ flowchart LR
   撮像・AE/AWB/AF 固定・正規化 ROI 管理・合否枠付き Excel 自動貼付を本体基盤へ集約し、**Read（Barcode / 7Seg / Ocr）・Inspect（Color / Inspect / Measure）・AI（ONNX 推論）の全 7 エクステンション** を選択導入できます（カメラ未接続でもテスト画像入力モードで検証可能）。  
   👉 [VisionAddIn の詳細・全 7 エクステンション一覧はこちら](https://github.com/Monaca-App/VisionAddIn)
 * **DBAddIn（データベース連携・トレーサビリティ） — 公開予定**  
-  共通 14 コマンド・Windows DPAPI 暗号化プロファイル（平文パスワード禁止）・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時ローカル SQLite 退避キュー（Store & Forward）を本体基盤へ集約し、**Local 3 種・RDB 4 種・Analytics 2 種の全 9 エクステンション** を選択導入できます。  
+  共通 15 コマンド・Windows DPAPI 暗号化プロファイル（平文パスワード禁止）・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時 DPAPI 暗号化 XML 退避キュー（Store & Forward）を本体基盤へ集約し、**Local 3 種・RDB 4 種・Analytics 2 種の全 9 エクステンション** を選択導入できます。  
   👉 [DBAddIn の詳細・全 9 エクステンション一覧はこちら](https://github.com/Monaca-App/DBAddIn)
 
 ### 2. 開発支援・通信テスト・シーケンス解析ツール（5 製品）
