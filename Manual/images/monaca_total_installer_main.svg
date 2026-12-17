@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="1040" height="700">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .h1 { font-size: 16px; font-weight: 700; fill: #143e76; }
+      .sec { font-size: 11px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1040" height="700" fill="#eef2f6"/>
+  <rect x="14" y="12" width="1012" height="676" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Window Title Bar -->
+  <path d="M22,12 H1018 A8,8 0 0 1 1026,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="1026" y2="44" stroke="#cbd5e1"/>
+  <rect x="26" y="20" width="16" height="16" rx="3" fill="#1462b8"/>
+  <text x="50" y="32" class="f title">Monaca アプリ工房 統合インストーラー (MonacaTotalInstaller)</text>
+  <text x="1004" y="32" class="f lbl">✕</text>
+
+  <!-- Header -->
+  <text x="28" y="72" class="f h1">Monaca アプリ工房 統合インストーラー</text>
+  <text x="28" y="92" class="f lbl">公開対象の全 47 製品（基本 17 パック＋個別拡張 30 種）を選択し、依存順に一括インストール／アンインストールします。</text>
+
+  <!-- MSI Directory Bar -->
+  <text x="28" y="124" class="f lbl">MSI 探索フォルダ:</text>
+  <rect x="130" y="108" width="692" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="138" y="124" class="mono val">D:\Packages\MonacaTotalInstaller\msi</text>
+  <rect x="830" y="108" width="84" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="850" y="124" class="f btn">参照...</text>
+  <rect x="922" y="108" width="90" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="936" y="124" class="f btn">再スキャン</text>
+
+  <!-- Selection Toolbar -->
+  <rect x="28" y="142" width="142" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="99" y="159" text-anchor="middle" class="f btn">推奨一括選択 (16)</text>
+  <rect x="178" y="142" width="72" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="214" y="159" text-anchor="middle" class="f btn">全解除</text>
+  <rect x="258" y="142" width="124" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="320" y="159" text-anchor="middle" class="f btn">未導入の推奨選択</text>
+  <rect x="390" y="142" width="114" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="447" y="159" text-anchor="middle" class="f btn">導入済のみ選択</text>
+
+  <text x="690" y="159" class="f lbl">実行モード:</text>
+  <rect x="758" y="142" width="254" height="26" rx="4" fill="#ffffff" stroke="#1462b8"/>
+  <text x="768" y="159" class="f val" style="fill:#143e76;">進捗バー表示 (/qb!) ▾</text>
+
+  <!-- ListView -->
+  <rect x="28" y="178" width="984" height="288" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <!-- Column Header (5 columns: 製品パック | 導入状態 | MSI 検出 | MSI ファイル名 | 内容) -->
+  <rect x="28" y="178" width="984" height="26" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="42" y="195" class="f sec">製品パック</text>
+  <text x="316" y="195" class="f sec">導入状態</text>
+  <text x="434" y="195" class="f sec">MSI 検出</text>
+  <text x="536" y="195" class="f sec">MSI ファイル名</text>
+  <text x="758" y="195" class="f sec">内容</text>
+
+  <!-- Group 1 -->
+  <rect x="29" y="205" width="982" height="22" fill="#eef2ff"/>
+  <text x="38" y="220" class="f sec" style="fill:#143e76;">1. GPIB（計測制御）</text>
+  <text x="38" y="242" class="f val">☑  Monaca GPIB 本体</text>
+  <text x="316" y="242" class="f val" style="fill:#15803d;">導入済み</text>
+  <text x="434" y="242" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="242" class="mono lbl">GPIB.Setup.msi</text>
+  <text x="758" y="242" class="f lbl">GPIB 計測制御スタンドアロン本体</text>
+  <line x1="29" y1="250" x2="1011" y2="250" stroke="#f1f5f9"/>
+
+  <text x="38" y="268" class="f val">☑  Monaca GpibAddIn (Excel)</text>
+  <text x="316" y="268" class="f val" style="fill:#15803d;">導入済み</text>
+  <text x="434" y="268" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="268" class="mono lbl">GpibAddIn.Setup.msi</text>
+  <text x="758" y="268" class="f lbl">Excel VSTO 連携アドイン</text>
+  <line x1="29" y1="276" x2="1011" y2="276" stroke="#f1f5f9"/>
+
+  <!-- Group 4 Vision -->
+  <rect x="29" y="278" width="982" height="22" fill="#eef2ff"/>
+  <text x="38" y="293" class="f sec" style="fill:#143e76;">4. Vision（画像検査）</text>
+  <text x="38" y="315" class="f val">☑  Monaca Vision 本体</text>
+  <text x="316" y="315" class="f val" style="fill:#15803d;">導入済み</text>
+  <text x="434" y="315" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="315" class="mono lbl">Vision.Setup.msi</text>
+  <text x="758" y="315" class="f lbl">外観検査ライブ監視本体 (Vision.exe)</text>
+  <line x1="29" y1="323" x2="1011" y2="323" stroke="#f1f5f9"/>
+
+  <text x="38" y="341" class="f val">☑  Vision 全拡張パック (7 種一括)</text>
+  <text x="316" y="341" class="f val" style="fill:#b45309;">未導入</text>
+  <text x="434" y="341" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="341" class="mono lbl">VisionAnalysis.All.Setup.msi</text>
+  <text x="758" y="341" class="f lbl">Color/Inspect/Measure/7Seg/Barcode/Ocr/AI 一括</text>
+  <line x1="29" y1="349" x2="1011" y2="349" stroke="#f1f5f9"/>
+
+  <text x="38" y="367" class="f val">☑  Monaca VisionAddIn (Excel)</text>
+  <text x="316" y="367" class="f val" style="fill:#15803d;">導入済み</text>
+  <text x="434" y="367" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="367" class="mono lbl">VisionAddIn.Setup.msi</text>
+  <text x="758" y="367" class="f lbl">Excel VSTO 連携アドイン (V1〜V10 多重起動対応)</text>
+  <line x1="29" y1="375" x2="1011" y2="375" stroke="#f1f5f9"/>
+
+  <!-- Group 5 Tools -->
+  <rect x="29" y="377" width="982" height="22" fill="#eef2ff"/>
+  <text x="38" y="392" class="f sec" style="fill:#143e76;">5. 開発支援ツール（c2c / TermEmulator / SeqAnalyzer / DbEmulator / VisionEmulator）</text>
+  <text x="38" y="414" class="f val">☑  VisionEmulator（仮想カメラ・異常注入）</text>
+  <text x="316" y="414" class="f val" style="fill:#15803d;">導入済み</text>
+  <text x="434" y="414" class="f val" style="fill:#15803d;">検出済</text>
+  <text x="536" y="414" class="mono lbl">VisionEmulator.Setup.msi</text>
+  <text x="758" y="414" class="f lbl">仮想カメラ HTTP MJPEG 配信・光学異常注入ツール</text>
+  <line x1="29" y1="422" x2="1011" y2="422" stroke="#f1f5f9"/>
+
+  <rect x="29" y="424" width="982" height="22" fill="#f8fafc"/>
+  <text x="38" y="439" class="f lbl">6. Term 個別拡張 (14種) / 7. DB 個別拡張 (9種) / 8. Vision 個別拡張 (7種) — 全拡張パックと自動排他連動</text>
+
+  <!-- Progress & Log -->
+  <text x="28" y="490" class="f sec">処理中 (3 / 5): Monaca VisionAddIn をインストールしています...</text>
+  <rect x="28" y="498" width="984" height="18" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <rect x="28" y="498" width="590" height="18" rx="4" fill="#1462b8"/>
+
+  <rect x="28" y="524" width="984" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="544" class="mono lbl">[03:38:10] 先行アンインストール (依存逆順): VisionAddIn.Setup.msi -> OK (ExitCode=0)</text>
+  <text x="38" y="564" class="mono lbl">[03:38:16] インストール (1/3): Vision.Setup.msi (/qb! /norestart) -> OK (ExitCode=0)</text>
+  <text x="38" y="584" class="mono lbl">[03:38:22] インストール (2/3): VisionAnalysis.All.Setup.msi (/qb! /norestart) -> OK (ExitCode=0)</text>
+  <text x="38" y="604" class="mono val" style="fill:#143e76;">[03:38:28] インストール (3/3): VisionAddIn.Setup.msi (/qb! /norestart) 実行中...</text>
+
+  <!-- Footer Buttons -->
+  <rect x="336" y="642" width="220" height="34" rx="4" fill="#1462b8"/>
+  <text x="372" y="663" class="f" style="font-size:12px;font-weight:700;fill:#ffffff;">選択した製品をインストール</text>
+  <rect x="568" y="642" width="228" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="596" y="663" class="f btn">選択した製品をアンインストール</text>
+  <rect x="808" y="642" width="96" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="856" y="663" text-anchor="middle" class="f lbl">中止</text>
+  <rect x="916" y="642" width="96" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="946" y="663" class="f btn">閉じる</text>
+</svg>
