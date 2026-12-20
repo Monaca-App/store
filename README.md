@@ -74,8 +74,8 @@ flowchart TD
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **公開中** | **GpibAddIn** | **GPIB (IEEE-488)**<br>標準 VISA / CONTEC / Interface / デバッグ対応 | **10分間試用可** | DMM・オシロスコープ・電源・電子負荷等の自動測定・データ収集 | [詳細を見る](https://github.com/Monaca-App/GpibAddIn) |
 | **公開中** | **TermAddIn** | **シリアル・ネットワーク・PLC・LXI・USBTMC 総合通信**<br>本体基盤 ＋ 選択購入型 14 拡張 | **10分間試用可** | RS-232C・Telnet・主要 5 種 PLC・LXI 6 拡張・USBTMC（USB 計測器）を VISA 不要で統合制御 | [詳細を見る](https://github.com/Monaca-App/TermAddIn) |
-| **公開予定** | **VisionAddIn** | **検査工程・外観自動化**<br>本体基盤 ＋ 選択購入型 7 拡張 | **10分間試用可** | QR/バーコード・7 セグ・OCR・LED 色判定・外観検査・寸法計測・AI 推論、エビデンス画像自動貼付 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn) |
-| **公開予定** | **DBAddIn** | **データベース連携・トレーサビリティ**<br>本体基盤 ＋ 選択購入型 9 拡張 | **10分間試用可** | 規格マスタ取得、測定値・波形・画像の DB 自動登録、DPAPI 認証、LAN 断絶時 DPAPI 暗号化 XML 退避・自動再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
+| **公開中** | **VisionAddIn** | **検査工程・外観自動化**<br>本体基盤 ＋ 選択購入型 7 拡張 | **10分間試用可** | QR/バーコード・7 セグ・OCR・LED 色判定・外観検査・寸法計測・AI 推論、エビデンス画像自動貼付 | [詳細を見る](https://github.com/Monaca-App/VisionAddIn) |
+| **公開中** | **DBAddIn** | **データベース連携・トレーサビリティ**<br>本体基盤 ＋ 選択購入型 9 拡張 | **10分間試用可** | 規格マスタ取得、測定値・波形・画像の DB 自動登録、DPAPI 認証、LAN 断絶時 DPAPI 暗号化 XML 退避・自動再送 | [詳細を見る](https://github.com/Monaca-App/DBAddIn) |
 
 ### 2. 開発支援・通信テスト・シーケンス解析ツール
 
@@ -85,10 +85,10 @@ flowchart TD
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | **シリアル・LAN 中継** | **c2c** | 仮想 COM ペア / 8 ピン結線 / TCP・UDP 中継＆電文モニター | **無償提供** | ドライバ・管理者権限・再起動一切不要。`TermAddIn` ポート選択へ自動連携し HEX/ASCII をリアルタイム監視 | [詳細を見る](https://github.com/Monaca-App/c2c) |
 | **仮想機器・PLC 模擬** | **TermEmulator** | 10 通信モード / 12 種プロトコル仮想スレーブ / 異常注入 / 自動モック | **公開中**<br>*(10分間試用可)* | SCPI プリセット、遅延・無応答・破損注入、ログからの 1 クリック自動モック生成、`TermAddIn` ライセンス共用 | [詳細を見る](https://github.com/Monaca-App/TermEmulator) |
-| **構文検証・仕様書化** | **SeqAnalyzer** | 3 ペイン GUI / CLI・複数ファイル依存解析・多言語 `.Md` 生成 | **公開予定** | 構文エラー・必要拡張 DLL＆ライセンス有効性の一括プリフライト検証、Mermaid フロー図付き多言語仕様書自動生成 | [詳細を見る](https://github.com/Monaca-App/SeqAnalyzer) |
-| **DB 変換・仮想模擬** | **DbEmulator** | 8 動作モード / 仮想 DB / SQL 方言変換 / Access ブリッジ / 障害注入 | **公開予定** | 本番 DB 不要の内蔵仮想 DB、異種 DB 方言変換、32/64bit Access・ODBC 分離ブリッジ、`DBAddIn` 退避キュー検証 | [詳細を見る](https://github.com/Monaca-App/DbEmulator) |
-| **仮想カメラ・異常注入** | **VisionEmulator** | 7 動作モード / 5 種合成ワーク / 6 大光学異常注入 / 混同行列評価 | **公開予定** | 実機カメラ不要で LED・7 セグ・QR・基板・OCR 映像を配信し光学異常を注入、見逃し率 0% 回帰ベンチマーク | [詳細を見る](https://github.com/Monaca-App/VisionEmulator) |
-| **仮想 GPIB・VISA 模擬** | **VisaEmulator** | ハイブリッド IVI VISA 16 API / 仮想 GPIB 計測器 / 異常注入 / SRQ 発火 | **公開予定** | 実機 GPIB・NI-VISA 不要。互換 DLL＋NamedPipe で `GpibAddIn` の標準 VISA 接続・REN/LLO/DCL/IFC/GET/SPL をリアルタイム検証 | [詳細を見る](https://github.com/Monaca-App/VisaEmulator) |
+| **構文検証・仕様書化** | **SeqAnalyzer** | 3 ペイン GUI / CLI・複数ファイル依存解析・多言語 `.Md` 生成 | **公開中**<br>*(10分間試用可)* | 構文エラー・必要拡張 DLL＆ライセンス有効性の一括プリフライト検証、Mermaid フロー図付き多言語仕様書自動生成 | [詳細を見る](https://github.com/Monaca-App/SeqAnalyzer) |
+| **DB 変換・仮想模擬** | **DbEmulator** | 8 動作モード / 仮想 DB / SQL 方言変換 / Access ブリッジ / 障害注入 | **公開中**<br>*(10分間試用可)* | 本番 DB 不要の内蔵仮想 DB、異種 DB 方言変換、32/64bit Access・ODBC 分離ブリッジ、`DBAddIn` 退避キュー検証 | [詳細を見る](https://github.com/Monaca-App/DbEmulator) |
+| **仮想カメラ・異常注入** | **VisionEmulator** | 7 動作モード / 5 種合成ワーク / 6 大光学異常注入 / 混同行列評価 | **公開中**<br>*(10分間試用可)* | 実機カメラ不要で LED・7 セグ・QR・基板・OCR 映像を配信し光学異常を注入、見逃し率 0% 回帰ベンチマーク | [詳細を見る](https://github.com/Monaca-App/VisionEmulator) |
+| **仮想 GPIB・VISA 模擬** | **VisaEmulator** | ハイブリッド IVI VISA 16 API / 仮想 GPIB 計測器 / 異常注入 / SRQ 発火 | **公開中**<br>*(10分間試用可)* | 実機 GPIB・NI-VISA 不要。互換 DLL＋NamedPipe で `GpibAddIn` の標準 VISA 接続・REN/LLO/DCL/IFC/GET/SPL をリアルタイム検証 | [詳細を見る](https://github.com/Monaca-App/VisaEmulator) |
 
 ### 3. 統合インストーラー（一括導入・更新ツール）
 
@@ -99,7 +99,7 @@ flowchart TD
 
 ---
 
-## 📦 主要製品・公開予定シリーズ詳細
+## 📦 主要製品シリーズ詳細
 
 計測器・PLC 制御に「目視外観検査」「データベース連携」「事前構文・仮想検証」を組み合わせることで、製造・評価ラインの **上流から下流まで一気通貫の自動化** を実現します。
 
@@ -120,10 +120,10 @@ flowchart LR
 * **TermAddIn（シリアル・ネットワーク・PLC・LXI・USBTMC 総合通信） — 公開中**  
   .NET マネージド基盤により Excel 32bit / 64bit 双方で VISA 不要動作。共通基盤 Core 全 64 コマンドと、**PLC 5 種・汎用通信 2 種・LAN/LXI 6 種・USB 計測器（USBTMC）1 種の全 14 エクステンション** を選択導入できます。  
   👉 [TermAddIn の詳細・全 14 エクステンション一覧はこちら](https://github.com/Monaca-App/TermAddIn)
-* **VisionAddIn（検査工程・外観自動化） — 公開予定**  
+* **VisionAddIn（検査工程・外観自動化） — 公開中**  
   撮像・AE/AWB/AF 固定・正規化 ROI 管理・合否枠付き Excel 自動貼付を本体基盤へ集約し、**Read（Barcode / 7Seg / Ocr）・Inspect（Color / Inspect / Measure）・AI（ONNX 推論）の全 7 エクステンション** を選択導入できます（カメラ未接続でもテスト画像入力モードで検証可能）。  
   👉 [VisionAddIn の詳細・全 7 エクステンション一覧はこちら](https://github.com/Monaca-App/VisionAddIn)
-* **DBAddIn（データベース連携・トレーサビリティ） — 公開予定**  
+* **DBAddIn（データベース連携・トレーサビリティ） — 公開中**  
   共通 15 コマンド・Windows DPAPI 暗号化プロファイル（平文パスワード禁止）・Read-Only ガード・監査 SHA-256 ハッシュ・LAN 断絶時 DPAPI 暗号化 XML 退避キュー（Store & Forward）を本体基盤へ集約し、**Local 3 種・RDB 4 種・Analytics 2 種の全 9 エクステンション** を選択導入できます。  
   👉 [DBAddIn の詳細・全 9 エクステンション一覧はこちら](https://github.com/Monaca-App/DBAddIn)
 
@@ -131,16 +131,16 @@ flowchart LR
 
 * **[c2c](https://github.com/Monaca-App/c2c)**（無償提供）: ドライバ不要の仮想 COM ヌルモデム＆Ethernet 中継・HEX/ASCII リアルタイム電文モニター。
 * **[TermEmulator](https://github.com/Monaca-App/TermEmulator)**（公開中）: 全 10 通信モード・12 種プロトコル仮想スレーブ・異常注入・ログからの 1 クリック自動モック生成。
-* **[SeqAnalyzer](https://github.com/Monaca-App/SeqAnalyzer)**（公開予定）: 複数ファイル横断の構文チェック、必要拡張 DLL＆ライセンス一括プリフライト検証、Mermaid 図付き多言語仕様書（`.Md`）自動生成。
-* **[DbEmulator](https://github.com/Monaca-App/DbEmulator)**（公開予定）: 本番 DB 不要の内蔵仮想 DB、異種 DB 間 SQL 方言ブリッジ、32/64bit Access・ODBC 分離ワーカー、6 大障害注入。
-* **[VisionEmulator](https://github.com/Monaca-App/VisionEmulator)**（公開予定）: 実機カメラ不要の 5 種合成ワーク配信、6 大光学異常リアルタイム注入、混同行列ベンチマーク＆自動回帰パック生成。
-* **[VisaEmulator](https://github.com/Monaca-App/VisaEmulator)**（公開予定）: 実機 GPIB・NI-VISA 不要のハイブリッド IVI VISA 仮想 GPIB 計測器（16 API 互換 DLL ＋ NamedPipe）、4 台プリセット、REN/LLO/DCL/IFC/GET/SPL 制御、SRQ 発火＆異常注入。
+* **[SeqAnalyzer](https://github.com/Monaca-App/SeqAnalyzer)**（公開中）: 複数ファイル横断の構文チェック、必要拡張 DLL＆ライセンス一括プリフライト検証、Mermaid 図付き多言語仕様書（`.Md`）自動生成。
+* **[DbEmulator](https://github.com/Monaca-App/DbEmulator)**（公開中）: 本番 DB 不要の内蔵仮想 DB、異種 DB 間 SQL 方言ブリッジ、32/64bit Access・ODBC 分離ワーカー、6 大障害注入。
+* **[VisionEmulator](https://github.com/Monaca-App/VisionEmulator)**（公開中）: 実機カメラ不要の 5 種合成ワーク配信、6 大光学異常リアルタイム注入、混同行列ベンチマーク＆自動回帰パック生成。
+* **[VisaEmulator](https://github.com/Monaca-App/VisaEmulator)**（公開中）: 実機 GPIB・NI-VISA 不要のハイブリッド IVI VISA 仮想 GPIB 計測器（16 API 互換 DLL ＋ NamedPipe）、4 台プリセット、REN/LLO/DCL/IFC/GET/SPL 制御、SRQ 発火＆異常注入。
 
 ---
 
 ## 🚀 将来拡張ロードマップ（企画・検討中）
 
-公開予定シリーズの先を見据え、 **通常 PC 完結型** と **拡張ボード・専用アダプタ連携型** の 2 軸でさらなる機能拡張を企画・検討しています。
+公開中シリーズの先を見据え、 **通常 PC 完結型** と **拡張ボード・専用アダプタ連携型** の 2 軸でさらなる機能拡張を企画・検討しています。
 
 ### 1. 通常 PC 完結型（追加ボード不要・標準 LAN / USB / Bluetooth）
 
