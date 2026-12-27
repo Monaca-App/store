@@ -1,6 +1,6 @@
 ﻿# MonacaTotalInstaller 操作説明書 (User Operation Manual)
 
-👉 [← 統合インストーラー概要（Total/README.md）に戻る](../../../Total/README.md) ／ → 設計仕様書 (Internal Design Spec) ／ [→ 技術仕様書（MonacaTotalInstaller.md）](../../../Total/MonacaTotalInstaller/Doc/MonacaTotalInstaller.md)
+👉 [← 統合インストーラー概要（Total/README.md）に戻る](../../../Total/README.md) ／ [→ 技術仕様書（MonacaTotalInstaller.md）](../../../Total/MonacaTotalInstaller/Doc/MonacaTotalInstaller.md)
 
 ---
 
